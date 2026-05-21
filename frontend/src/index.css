@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-900 text-slate-100 font-sans antialiased overflow-x-hidden transition-colors duration-300;
+    background-image: radial-gradient(circle at 0% 0%, rgba(30, 41, 59, 0.7) 0, transparent 50%),
+                      radial-gradient(circle at 100% 100%, rgba(255, 107, 53, 0.05) 0, transparent 50%);
+  }
+
+  body.light {
+    @apply bg-slate-50 text-slate-900;
+    background-image: radial-gradient(circle at 0% 0%, rgba(241, 245, 249, 0.8) 0, transparent 50%),
+                      radial-gradient(circle at 100% 100%, rgba(255, 107, 53, 0.03) 0, transparent 50%);
+  }
+}
+
+/* 1. Premium Glassmorphic Styles */
+.glass-panel {
+  @apply backdrop-blur-md bg-slate-900/60 border border-slate-800/50 shadow-glass-dark rounded-2xl;
+}
+
+.light .glass-panel {
+  @apply backdrop-blur-md bg-white/70 border border-slate-200/50 shadow-glass-light rounded-2xl;
+}
+
+.glass-card {
+  @apply backdrop-blur-sm bg-slate-950/40 border border-slate-800/40 rounded-xl hover:border-brand-orange/40 transition-all duration-300;
+}
+
+.light .glass-card {
+  @apply backdrop-blur-sm bg-slate-100/40 border border-slate-200/40 rounded-xl hover:border-brand-orange/40 transition-all duration-300;
+}
+
+/* 2. Floating Animated Orbs */
+.orb {
+  @apply absolute rounded-full filter blur-[120px] opacity-25 animate-pulse pointer-events-none;
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.animate-orb {
+  animation: orb-float 8s ease-in-out infinite;
+}
+
+/* 3. Custom Slim Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800/80 rounded-full hover:bg-slate-700;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  @apply bg-slate-300/80 rounded-full hover:bg-slate-400;
+}
+
+/* 4. Active Stepper Progress animation */
+@keyframes progress-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-progress {
+  background: linear-gradient(90deg, #FF6B35 25%, #ff956b 50%, #FF6B35 75%);
+  background-size: 200% 100%;
+  animation: progress-shimmer 2.5s infinite linear;
+}
